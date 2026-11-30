@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Quest: Reinos de las Diez Islas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">FANTASÍA MEDIEVAL • EXPLORACIÓN • BESTIARIO • PUZLES</div>
+      <h1>PIXEL QUEST <span>— LAS DIEZ ISLAS</span></h1>
+    </div>
+    <div class="topstats">
+      <span title="Fragmentos conseguidos">⭐ Fragmentos: <b id="fragments">0</b>/11</span>
+      <span title="Monedas de oro">🪙 Oro: <b id="coins">0</b></span>
+      <span title="Vida actual / máxima">❤️ Vida: <b id="hpStat">12/12</b></span>
+      <span title="Ataque y Defensa">⚔️ <b id="atkStat">3</b> • 🛡️ <b id="defStat">1</b></span>
+      <span title="Puntuación total">🏆 Puntos: <b id="score">0</b></span>
+      <span title="Reinos desbloqueados">🏰 Reinos: <b id="islandCount">1</b>/11</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="gamepanel">
+      <div class="toolbar">
+        <button type="button" id="backMapBtn" hidden>⬅️ Reino</button>
+        <button type="button" id="mapBtn" class="active">🗺️ Mapa</button>
+        <button type="button" id="characterBtn">🧙 Héroes</button>
+        <button type="button" id="gearBtn">⚔️ Forja</button>
+        <button type="button" id="jumpBtn" class="jump-btn" hidden>🦘 Saltar (J)</button>
+        <button type="button" id="nextTurnBtn" class="turn-btn" hidden>⏭️ Turno (<b id="turnMoves">2</b>/2)</button>
+        <span class="hero-pill" id="activeHero" title="Héroe seleccionado">🧝 Ari</span>
+        <div class="spacer"></div>
+        <span id="status">Haz clic en un reino para entrar en su mapa</span>
+        <button type="button" id="resetBtn" class="btn-ghost" title="Reiniciar todo el progreso">🔄 Reiniciar</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="600" aria-label="Mapa interactivo de Pixel Quest"></canvas>
+        <div class="dialogue-box" id="dialogueBox" hidden>
+          <div class="dialogue-head">
+            <span id="dialogueSpeaker">💬 Personaje</span>
+            <button type="button" id="closeDialogue" class="dialogue-close">Cerrar (E)</button>
+          </div>
+          <p id="dialogueText"></p>
+          <div id="dialogueChoices" class="dialogue-choices" hidden></div>
+        </div>
+      </div>
+
+      <div class="legend" id="mapLegend">
+        <span>🏰 Reino disponible (clic para entrar)</span>
+        <span>🔒 Bloqueado</span>
+        <span>⭐ Conquistado</span>
+        <span>🧙 Tu héroe</span>
+      </div>
+    </section>
+
+    <aside class="sidepanel">
+      <section id="mapInfo">
+        <div class="eyebrow" id="sideEyebrow">CRÓNICA DEL REINO</div>
+        <h2 id="sideTitle">Los Diez Reinos</h2>
+        <p id="sideText">Explora diez tierras medievales, derrota bestias fantásticas para abrir caminos, supera los acertijos de los minijefes y reclama los fragmentos antiguos.</p>
+        <div id="islandHud" class="island-hud" hidden></div>
+        <div class="progress" aria-label="Progreso de desafíos"><div id="progressBar"></div></div>
+        <p class="muted" id="progressText">0 de 10 reinos completados</p>
+        <div class="islandlist" id="islandList"></div>
+      </section>
+
+      <section id="characterInfo" hidden>
+        <div class="eyebrow">ELIGE TU HÉROE</div>
+        <h2>Cuatro aventureros</h2>
+        <p class="muted">Cada héroe aporta una ventaja tanto en los puzles como en combate. Puedes cambiarlo cuando quieras.</p>
+        <div id="characters"></div>
+      </section>
+
+      <section id="gearInfo" hidden>
+        <div class="eyebrow">ARSENAL Y FORJA MEDIEVAL</div>
+        <h2>Equipo y mejoras</h2>
+        <div id="gearSummary" class="gear-summary"></div>
+        <div id="shopList" class="shop-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="puzzleTitle" hidden>
+    <div class="dialog">
+      <button type="button" class="close" id="closeModal" aria-label="Cerrar desafío">✕</button>
+      <div class="puzzle-meta">
+        <div class="eyebrow" id="puzzleTag">DESAFÍO DEL ALTAR</div>
+        <span class="timer-pill" id="bonusTimer"></span>
+      </div>
+      <h2 id="puzzleTitle">Puzle</h2>
+      <p id="puzzleDesc"></p>
+      <div id="puzzleArea"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="dialogActions">
+        <button type="button" id="checkBtn" class="primary">Comprobar respuesta</button>
+        <button type="button" id="hintBtn">💡 Pista</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>PIXEL QUEST • Aventura medieval por turnos • Progreso guardado en este navegador</footer>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
